@@ -22,9 +22,8 @@ no public add-on store listing or automated distribution is required.
   pages, including websites outside the fixed destination list.
 - A horizontal menu of fixed links, shared with a dashboard.
 - Confirmed destinations: `https://lazy-diet.michalczukm.xyz/`,
-  `https://lazy-tea.pages.dev/`, and `https://lazy-list.michalczukm.xyz/`
-  (label `lazy-list`). The user originally envisaged four or five;
-  additional destinations remain unnamed and must not be fabricated.
+  `https://lazy-tea.pages.dev/`, `https://lazy-list.michalczukm.xyz/`
+  and `https://lazy-read.michalczukm.xyz/`.
 - Dashboard: Gdańsk weather on the left and large destination links on the right.
 - Current temperature, condition, apparent temperature, today's high/low,
   and precipitation probability, supplied by Open-Meteo at fixed coordinates.

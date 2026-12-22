@@ -28,7 +28,8 @@ async function navigate(message) {
     window.dispatchEvent(new CustomEvent('lazy-start:navigate', { detail: JSON.stringify(message) }));
   }
 }
-const openLink = url => extensionAvailable ? navigate({ type: 'open-link', url }) : null;
+let hostedUrls = new Set();
+const openLink = url => nativeExtension || hostedUrls.has(url) ? navigate({ type: 'open-link', url }) : null;
 const openSettings = () => nativeExtension ? browser.runtime.openOptionsPage() :
   window.dispatchEvent(new CustomEvent('lazy-start:open-settings'));
 const launcher = globalThis.LazyLauncher.mount({
@@ -70,6 +71,9 @@ function receiveLinks(result) {
     if (!result || typeof result.ok !== 'boolean') return;
     if (result.ok) renderLinks(globalThis.LazyLinks.merge(result.customLinks));
     extensionAvailable = nativeExtension || result.navigationAvailable === true;
+    // Signed versions through 1.4.1 accept only the first three built-ins and their saved links.
+    const builtIns = Array.isArray(result.builtInUrls) ? result.builtInUrls : globalThis.LAZY_LINKS.slice(0, 3).map(link => link.url);
+    hostedUrls = new Set(extensionAvailable ? [...builtIns, ...(result.ok ? result.customLinks.map(link => link.url) : [])] : []);
     $('links-status').textContent = result.ok ? '' : 'Nie udało się wczytać własnych stron. Otwórz ustawienia i spróbuj ponownie.';
     $('links-status').hidden = result.ok;
     $('open-settings').hidden = false;

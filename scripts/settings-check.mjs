@@ -122,7 +122,7 @@ try {
   await command('set', 'viewport', '1024', '768');
 
   await command('open', origin + '/dashboard.html');
-  await command('wait', '.site-link:nth-child(4)');
+  await command('wait', '.site-link[href="https://calendar.example/"]');
   assert.equal(await evaluate('document.querySelector(".site-link:last-child strong").textContent'), 'Kalendarz');
   assert.equal(await evaluate('document.querySelector(".site-link:last-child circle").getAttribute("r")'), '3');
   assert.equal(await evaluate('document.getElementById("open-settings").hidden'), false);
@@ -169,14 +169,17 @@ try {
   await command('open', origin + '/hosted/');
   await command('wait', '.weather[data-state="fresh"]');
   assert.equal(await evaluate('document.getElementById("open-settings").hidden'), true);
-  assert.equal(await evaluate('document.querySelectorAll(".site-link").length'), 3);
+  assert.equal(await evaluate('document.querySelectorAll(".site-link").length'), 4);
   assert.equal(await linkClick('document.querySelector(".site-link")'), false, 'Standalone links work without the extension');
   await evaluate(`window.dispatchEvent(new CustomEvent('lazy-start:links', {detail: JSON.stringify({ok:true,customLinks:[]})}))`);
   assert.equal(await linkClick('document.querySelector(".site-link")'), false, 'Older extensions without navigation support retain ordinary links');
+  await evaluate(`window.dispatchEvent(new CustomEvent('lazy-start:links', {detail: JSON.stringify({ok:true,customLinks:[],navigationAvailable:true})}))`);
+  const reader = `document.querySelector('.site-link[href="https://lazy-read.michalczukm.xyz/"]')`;
+  assert.equal(await linkClick(reader), false, 'Signed 1.4.1 leaves the new reader link to Firefox');
   // Exercise real bridge code at a local origin; origin filtering is pinned by Node tests.
   const content = await readFile('extension/content.js', 'utf8');
   await evaluate(`(() => { const browser = window.extensionFixture; const location = { href: 'https://lazy.michalczukm.xyz/' }; ${content} })()`);
-  await command('wait', '.site-link:nth-child(4)');
+  await command('wait', '.site-link[href="https://calendar.example/"]');
   await evaluate('window.fixtureTabs.push({id:2,windowId:1,url:"https://lazy-diet.michalczukm.xyz/recipes/123"})');
   await activateApp('document.querySelector(".site-link")', 2);
   assert.equal(await evaluate('window.fixtureTabs[1].url'), 'https://lazy-diet.michalczukm.xyz/recipes/123');
@@ -200,17 +203,20 @@ try {
   assert.match(await evaluate('document.getElementById("links-status").textContent'), /Nie udało się otworzyć/);
   assert.equal(await evaluate('window.fixtureTabs.length'), 3, 'Failure does not create another tab');
   await evaluate('window.failNavigation = false');
+  await evaluate('window.fixtureTabs.push({id:4,windowId:1,url:"https://lazy-read.michalczukm.xyz/article"})');
+  await activateApp(reader, 4);
   assert.equal(await evaluate('document.querySelectorAll("#lazy-start-launcher").length'), 1);
   await evaluate(`window.dispatchEvent(new CustomEvent('lazy-start:links', {detail: JSON.stringify({ok:true, customLinks:[{id:'00000000-0000-4000-8000-000000000001',label:'Unsafe',url:'javascript:alert(1)'}]})}))`);
-  assert.equal(await evaluate('document.querySelectorAll(".site-link").length'), 4, 'Malformed bridge data does not replace links');
+  assert.equal(await evaluate('document.querySelectorAll(".site-link").length'), 5, 'Malformed bridge data does not replace links');
   assert.equal(await evaluate('document.querySelector(".site-link:last-child").href'), 'https://calendar.example/');
   const saved = await evaluate('JSON.parse(localStorage.getItem("customLinks"))');
   await evaluate('window.extensionFixture.storage.local.set({customLinks: []})');
-  assert.equal(await evaluate('document.querySelectorAll(".site-link").length'), 3, 'Hosted page updates after storage change');
+  assert.equal(await evaluate('document.querySelectorAll(".site-link").length'), 4, 'Hosted page updates after storage change');
   await evaluate(`window.extensionFixture.storage.local.set({customLinks: ${JSON.stringify(saved)}})`);
-  await command('wait', '.site-link:nth-child(4)');
+  await command('wait', '.site-link[href="https://calendar.example/"]');
   await command('screenshot', '--full', resolve('.impeccable/review/hosted-custom-dashboard.png'));
   await verifyManualFullscreen();
+  await evaluate('window.scrollTo(0, 0)');
   await command('click', '#open-settings');
   await command('wait', '#link-fields:not([disabled])');
   assert.equal(new URL(await evaluate('location.href')).pathname, '/settings.html');

@@ -3,7 +3,7 @@
 Open **Ustawienia** in the nine-dot menu, or use the cog beside **Twoje strony**.
 Enter a name and full HTTP/HTTPS URL, then choose **Dodaj stronę**. Use **Usuń**
 to remove a custom link. Every custom link has the same fixed Lucide cog icon;
-there is no icon setting. The three built-in links remain fixed.
+there is no icon setting. The built-in links remain fixed.
 
 Links belong to the current Firefox profile, not a Cloudflare account or other
 devices. They update in existing menus and the packaged dashboard. With extension

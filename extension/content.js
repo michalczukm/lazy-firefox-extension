@@ -17,7 +17,7 @@
     catch { result = { ok: false, error: 'Nie udało się wczytać własnych stron. Otwórz ustawienia i spróbuj ponownie.' }; }
     if (hosted) {
       // Firefox requires string detail across the page/content-script boundary.
-      window.dispatchEvent(new CustomEvent('lazy-start:links', { detail: JSON.stringify({ ...result, navigationAvailable: true }) }));
+      window.dispatchEvent(new CustomEvent('lazy-start:links', { detail: JSON.stringify({ ...result, navigationAvailable: true, builtInUrls: globalThis.LAZY_LINKS.map(link => link.url) }) }));
     } else if (result?.ok) {
       globalThis.LazyLauncher.setLinks(launcher, globalThis.LazyLinks.merge(result.customLinks));
       globalThis.LazyLauncher.notify(launcher, '');

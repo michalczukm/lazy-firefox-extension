@@ -11,6 +11,7 @@
     refresh: ['M3 12a9 9 0 0 1 9-9 9.75 9.75 0 0 1 6.74 2.74L21 8', 'M21 3v5h-5', 'M21 12a9 9 0 0 1-9 9 9.75 9.75 0 0 1-6.74-2.74L3 16', 'M8 16H3v5'],
     // Lucide shopping-basket (ISC), same source revision as refresh-cw above.
     basket: ['m15 11-1 9', 'm19 11-4-7', 'M2 11h20', 'm3.5 11 1.6 7.4a2 2 0 0 0 2 1.6h9.8a2 2 0 0 0 2-1.6l1.7-7.4', 'M4.5 15.5h15', 'm5 11 4-7', 'm9 11 1 9'],
+    book: ['M12 5v16', 'M20.001 19A2 2 0 0022 17V5a2 2 0 00-1.999-2L16 3.002A5 5 0 0012 5a5 5 0 00-4-2H4a2 2 0 00-2 2v12a2 2 0 001.999 2H8a5 5 0 014 2 5 5 0 014-2z'],
     // Lucide settings (ISC), same source revision; custom links always use this icon.
     settings: ['M9.671 4.136a2.34 2.34 0 0 1 4.659 0 2.34 2.34 0 0 0 3.319 1.915 2.34 2.34 0 0 1 2.33 4.033 2.34 2.34 0 0 0 0 3.831 2.34 2.34 0 0 1-2.33 4.033 2.34 2.34 0 0 0-3.319 1.915 2.34 2.34 0 0 1-4.659 0 2.34 2.34 0 0 0-3.32-1.915 2.34 2.34 0 0 1-2.33-4.033 2.34 2.34 0 0 0 0-3.831A2.34 2.34 0 0 1 6.35 6.051a2.34 2.34 0 0 0 3.319-1.915'],
     cloud: ['M7 18h11a4 4 0 0 0 0-8h-.4A6 6 0 0 0 6 9a4.5 4.5 0 0 0 1 9Z'],
@@ -23,7 +24,7 @@
     svg.setAttribute('viewBox', '0 0 24 24');
     svg.setAttribute('width', '24'); svg.setAttribute('height', '24');
     svg.setAttribute('fill', 'none'); svg.setAttribute('stroke', 'currentColor');
-    svg.setAttribute('stroke-width', ['refresh', 'basket', 'settings'].includes(name) ? '2' : '1.7'); svg.setAttribute('stroke-linecap', 'round');
+    svg.setAttribute('stroke-width', ['refresh', 'basket', 'book', 'settings'].includes(name) ? '2' : '1.7'); svg.setAttribute('stroke-linecap', 'round');
     svg.setAttribute('stroke-linejoin', 'round'); svg.setAttribute('aria-hidden', 'true');
     if (name === 'dots') {
       for (const x of [5, 12, 19]) for (const y of [5, 12, 19]) {

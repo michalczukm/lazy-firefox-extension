@@ -28,8 +28,8 @@ test('custom links normalize HTTP URLs and always use the fixed cog', () => {
   assert.equal(input.label, 'Kalendarz'); assert.equal(input.url, 'https://example.com/');
   const custom = [{ id: randomUUID(), ...input }];
   const all = links.merge(custom);
-  assert.equal(all.length, 4); assert.equal(all[3].icon, 'settings');
-  assert.equal(all[3].description, 'example.com');
+  assert.equal(all.length, 5); assert.equal(all.at(-1).icon, 'settings');
+  assert.equal(all.at(-1).description, 'example.com');
   assert.equal(links.normalizeInput({ label: 'Local', url: 'http://localhost:8080' }).url, 'http://localhost:8080/');
 });
 
